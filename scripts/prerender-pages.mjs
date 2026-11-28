@@ -1,10 +1,11 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { movements, paintings } from '../src/data/content.js';
 import { artists } from '../src/data/artists.js';
 import { allPaintings } from '../src/utils/museum-catalog.js';
 
-const dist = new URL('../dist/', import.meta.url).pathname;
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const shell = await readFile(join(dist, 'index.html'), 'utf8');
 const esc = v => String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const entries = [];
