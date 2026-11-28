@@ -4,8 +4,20 @@ import { paintings, movements } from '../src/data/content.js';
 import { artists, relations } from '../src/data/artists.js';
 import {allPaintings} from '../src/utils/museum-catalog.js';
 import {keyWorks} from '../src/data/additional-works.js';
+import {historyEras} from '../src/data/history-map.js';
+import {historyEnglish} from '../src/data/history-en.js';
 import { detailLevel, pixelsPerYear, zoomAt, yearToX, makeLayout, clusterWorks } from '../src/utils/canvas-layout.js';
 const manifest = JSON.parse(await readFile(new URL('../src/data/image-manifest.json', import.meta.url), 'utf8'));
+assert.equal(new Set(historyEras.map(era=>era.id)).size,historyEras.length,'Duplicate history era');
+for(const era of historyEras){
+  assert.ok(era.start<era.end && era.source.startsWith('https://'),'Invalid history era: '+era.id);
+  assert.ok(historyEnglish.eras[era.id]?.length===2,'Missing English era: '+era.id);
+  for(const item of era.items){
+    assert.ok(item[0] && item[3] && item[4] && item[5].startsWith('https://'),'Incomplete history row: '+item[0]);
+    assert.ok(historyEnglish.items[item[0]]?.length===3,'Missing English history row: '+item[0]);
+    assert.ok(item[1]>=era.start && item[2]<=era.end && item[1]<item[2],'History row outside era: '+item[0]);
+  }
+}
 assert.equal(new Set(paintings.map(p => p.id)).size, paintings.length, 'Duplicate artwork id');
 assert.equal(new Set(movements.map(m => m.id)).size, movements.length, 'Duplicate movement id');
 for (const p of paintings) {

@@ -229,3 +229,9 @@
 
 html:has(.learn-site), body:has(.learn-site), #root:has(.learn-site) { height: auto; min-height: 100%; overflow: visible; }
 body:has(.learn-site) { overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: auto; touch-action: pan-y; }
+
+.canvas-active-direction{position:absolute;z-index:5;top:82px;left:22px;max-width:min(280px,65vw);padding:7px 10px;border-left:3px solid var(--color);background:var(--panel);color:var(--color);font-size:12px;line-height:1.35;pointer-events:none;box-shadow:0 4px 16px #0002;border-radius:0 6px 6px 0}
+.canvas-topbar .breadcrumb>a{color:var(--secondary);font-size:12px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.canvas-topbar .breadcrumb>button{color:var(--quiet);font-size:12px;padding:4px 0}
+@media(max-width:650px){.canvas-active-direction{top:82px;left:10px;max-width:60vw;font-size:11px}}
+@media(max-width:650px){.canvas-topbar .breadcrumb>a,.canvas-topbar .breadcrumb>button{font-size:10px}.breadcrumb strong{max-width:95px}}
